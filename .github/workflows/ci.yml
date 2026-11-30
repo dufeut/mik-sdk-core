@@ -227,6 +227,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       issues: write  # Required for rustsec to create advisories
+      checks: write  # Required for rustsec to report the check run
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: rustsec/audit-check@v2

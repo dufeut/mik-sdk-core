@@ -129,7 +129,7 @@ fn test_body_boundary_sizes() {
             Method::Post,
             "/test".to_string(),
             vec![],
-            Some(body.clone()),
+            Some(body),
             HashMap::new(),
         );
 
@@ -238,7 +238,7 @@ fn test_malformed_overlong_utf8() {
             Method::Post,
             "/".to_string(),
             vec![],
-            Some(body.clone()),
+            Some(body),
             HashMap::new(),
         );
 
@@ -261,7 +261,7 @@ fn test_malformed_surrogate_pairs() {
             Method::Post,
             "/".to_string(),
             vec![],
-            Some(body.clone()),
+            Some(body),
             HashMap::new(),
         );
 
@@ -438,7 +438,7 @@ fn test_body_exactly_at_common_limits() {
             Method::Post,
             "/upload".to_string(),
             vec![],
-            Some(body.clone()),
+            Some(body),
             HashMap::new(),
         );
 

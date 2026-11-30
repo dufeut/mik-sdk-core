@@ -9,7 +9,7 @@ fn test_fetch_simple_get() {
     let req: ClientRequest = fetch!(GET "https://api.example.com/users");
     assert_eq!(req.method(), Method::Get);
     assert_eq!(req.url(), "https://api.example.com/users");
-    assert!(req.headers().is_empty());
+    assert_eq!(req.headers(), []);
     assert!(req.body_bytes().is_none());
 }
 

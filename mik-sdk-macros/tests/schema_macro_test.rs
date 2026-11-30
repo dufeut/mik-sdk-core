@@ -860,7 +860,7 @@ fn test_type_derive_empty_vec() {
     let json = mik_sdk::json::JsonValue::from_object(obj);
 
     let tags = <EmptyTags as mik_sdk::typed::FromJson>::from_json(&json).unwrap();
-    assert!(tags.tags.is_empty());
+    assert_eq!(tags.tags, [] as [std::string::String; 0]);
 }
 
 #[test]

@@ -220,11 +220,9 @@ fn parse_single_part(part_str: &str) -> Option<Part<'_>> {
     // Find header/body separator (CRLFCRLF or LFLF)
     let (headers_str, data_str) = if let Some(pos) = part_str.find("\r\n\r\n") {
         (&part_str[..pos], &part_str[pos + 4..])
-    } else if let Some(pos) = part_str.find("\n\n") {
-        (&part_str[..pos], &part_str[pos + 2..])
     } else {
-        // No separator found, skip this part
-        return None;
+        let pos = part_str.find("\n\n")?;
+        (&part_str[..pos], &part_str[pos + 2..])
     };
 
     // Parse headers

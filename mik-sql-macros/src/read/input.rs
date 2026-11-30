@@ -152,7 +152,7 @@ impl Parse for SqlInput {
                                     dynamic_sort = Some(syn::Expr::Path(syn::ExprPath {
                                         attrs: vec![],
                                         qself: None,
-                                        path: ident.clone().into(),
+                                        path: ident.into(),
                                     }));
                                     content.parse::<syn::Ident>()?;
                                 } else {

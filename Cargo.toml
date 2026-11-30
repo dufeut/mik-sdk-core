@@ -61,6 +61,8 @@ missing_panics_doc = "allow"
 needless_pass_by_value = "allow"
 # Allow match expressions over let...else when clearer
 manual_let_else = "allow"
+# Added in clippy 1.100; the test suite predates it (assert!(x.is_empty()) is used throughout)
+assert_is_empty = "allow"
 # Prefer expect() or handle None/Err explicitly
 unwrap_used = "warn"
 # Document why panicking is acceptable when using expect

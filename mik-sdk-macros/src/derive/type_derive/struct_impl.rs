@@ -198,7 +198,7 @@ pub fn derive_struct_type_impl(input: &DeriveInput, data_struct: &syn::DataStruc
 
         // Add field definition for object_schema_json (preserves nullable)
         field_defs.push(JsonFieldDef {
-            name: json_key.clone(),
+            name: json_key,
             schema_json: field_schema,
             required: !is_optional,
             x_attrs: attrs.x_attrs.clone(),

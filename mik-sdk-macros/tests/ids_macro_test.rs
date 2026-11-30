@@ -246,7 +246,7 @@ fn test_ids_empty_collection_string() {
 
     let user_ids: Vec<String> = ids!(users);
 
-    assert!(user_ids.is_empty());
+    assert_eq!(user_ids, [] as [std::string::String; 0]);
 }
 
 #[test]
@@ -255,7 +255,7 @@ fn test_ids_empty_collection_i32() {
 
     let post_ids: Vec<i32> = ids!(posts);
 
-    assert!(post_ids.is_empty());
+    assert_eq!(post_ids, [] as [i32; 0]);
 }
 
 #[test]
@@ -264,7 +264,7 @@ fn test_ids_empty_collection_custom_field() {
 
     let customer_ids: Vec<String> = ids!(orders, customer_id);
 
-    assert!(customer_ids.is_empty());
+    assert_eq!(customer_ids, [] as [std::string::String; 0]);
 }
 
 // ============================================================================

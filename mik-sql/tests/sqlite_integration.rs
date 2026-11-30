@@ -764,7 +764,7 @@ fn test_sqlite_empty_result() -> Result<()> {
     let users: Vec<(i64, String)> =
         query_with_values(&conn, &sql, &params, |row| Ok((row.get(0)?, row.get(1)?)))?;
 
-    assert!(users.is_empty());
+    assert_eq!(users, [] as [(i64, std::string::String); 0]);
     Ok(())
 }
 

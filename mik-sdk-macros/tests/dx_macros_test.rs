@@ -377,7 +377,10 @@ fn test_no_content_macro_empty_body() {
 
     assert_eq!(response.status, 204);
     assert!(response.body.is_none());
-    assert!(response.headers.is_empty());
+    assert_eq!(
+        response.headers,
+        [] as [(std::string::String, std::string::String); 0]
+    );
 }
 
 /// Test redirect! macro generates 302 with Location header.

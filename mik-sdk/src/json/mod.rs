@@ -219,14 +219,14 @@ fn find_json_value_end(bytes: &[u8]) -> Option<usize> {
 }
 
 #[inline]
-fn skip_ws(bytes: &[u8], mut pos: usize) -> usize {
+const fn skip_ws(bytes: &[u8], mut pos: usize) -> usize {
     while pos < bytes.len() && matches!(bytes[pos], b' ' | b'\t' | b'\n' | b'\r') {
         pos += 1;
     }
     pos
 }
 
-fn find_string_end_pos(bytes: &[u8], mut pos: usize) -> Option<usize> {
+const fn find_string_end_pos(bytes: &[u8], mut pos: usize) -> Option<usize> {
     while pos < bytes.len() {
         match bytes[pos] {
             b'"' => return Some(pos),
@@ -237,7 +237,7 @@ fn find_string_end_pos(bytes: &[u8], mut pos: usize) -> Option<usize> {
     None
 }
 
-fn find_balanced_end_pos(bytes: &[u8], mut pos: usize, open: u8, close: u8) -> Option<usize> {
+const fn find_balanced_end_pos(bytes: &[u8], mut pos: usize, open: u8, close: u8) -> Option<usize> {
     let mut depth = 0;
     let mut in_string = false;
     let mut escape = false;

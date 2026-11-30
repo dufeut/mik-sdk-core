@@ -153,7 +153,7 @@ fn key_matches(key_bytes: &[u8], target: &str) -> bool {
 
 /// Find the end of a string (position of closing quote).
 #[inline]
-fn find_string_end(bytes: &[u8], mut pos: usize) -> Option<usize> {
+const fn find_string_end(bytes: &[u8], mut pos: usize) -> Option<usize> {
     while pos < bytes.len() {
         match bytes[pos] {
             b'"' => return Some(pos),
@@ -217,7 +217,7 @@ fn find_value_end(bytes: &[u8], pos: usize) -> Option<usize> {
 
 /// Find the end of a balanced structure (object or array).
 #[inline]
-fn find_balanced_end(bytes: &[u8], mut pos: usize, open: u8, close: u8) -> Option<usize> {
+const fn find_balanced_end(bytes: &[u8], mut pos: usize, open: u8, close: u8) -> Option<usize> {
     let mut depth = 0;
     let mut in_string = false;
     let mut escape = false;
@@ -252,7 +252,7 @@ fn find_balanced_end(bytes: &[u8], mut pos: usize, open: u8, close: u8) -> Optio
 }
 
 /// Skip whitespace, return new position.
-fn skip_whitespace(bytes: &[u8], mut pos: usize) -> usize {
+const fn skip_whitespace(bytes: &[u8], mut pos: usize) -> usize {
     while pos < bytes.len() {
         match bytes[pos] {
             b' ' | b'\t' | b'\n' | b'\r' => pos += 1,

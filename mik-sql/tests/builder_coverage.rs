@@ -329,7 +329,7 @@ mod filter_tests {
             .build();
 
         assert!(result.sql.contains("deleted_at IS NULL"));
-        assert!(result.params.is_empty());
+        assert_eq!(result.params, [] as [mik_sql::Value; 0]);
     }
 
     #[test]
@@ -340,7 +340,7 @@ mod filter_tests {
             .build();
 
         assert!(result.sql.contains("deleted_at IS NOT NULL"));
-        assert!(result.params.is_empty());
+        assert_eq!(result.params, [] as [mik_sql::Value; 0]);
     }
 
     // -------------------------------------------------------------------------
@@ -662,7 +662,7 @@ mod delete_tests {
 
         assert!(!result.sql.contains("WHERE"));
         assert_eq!(result.sql, "DELETE FROM temp_data");
-        assert!(result.params.is_empty());
+        assert_eq!(result.params, [] as [mik_sql::Value; 0]);
     }
 
     // -------------------------------------------------------------------------

@@ -34,10 +34,7 @@ pub fn derive_path_impl(input: TokenStream) -> TokenStream {
             Err(e) => return e.to_compile_error().into(),
         };
 
-        let path_key = attrs
-            .rename
-            .clone()
-            .unwrap_or_else(|| field_name.to_string());
+        let path_key = attrs.rename.unwrap_or_else(|| field_name.to_string());
 
         // Check if type is String (direct clone) or needs parsing
         let is_string = if let Type::Path(type_path) = field_ty {

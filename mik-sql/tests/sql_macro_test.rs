@@ -13,7 +13,7 @@ fn test_sql_basic_select() {
     });
 
     assert_eq!(sql, "SELECT id, name, email FROM users");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -21,7 +21,7 @@ fn test_sql_select_all() {
     let (sql, params) = sql_read!(users {});
 
     assert_eq!(sql, "SELECT * FROM users");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -77,7 +77,7 @@ fn test_sql_with_null() {
     });
 
     assert_eq!(sql, "SELECT id, name FROM users WHERE deleted_at IS NULL");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -101,7 +101,7 @@ fn test_sql_with_order() {
     });
 
     assert_eq!(sql, "SELECT id, name FROM users ORDER BY name ASC");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -112,7 +112,7 @@ fn test_sql_with_order_desc() {
     });
 
     assert_eq!(sql, "SELECT id, name FROM users ORDER BY created_at DESC");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -126,7 +126,7 @@ fn test_sql_with_multiple_orders() {
         sql,
         "SELECT id, name, created_at FROM users ORDER BY name ASC, created_at DESC"
     );
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -139,7 +139,7 @@ fn test_sql_with_pagination() {
 
     assert!(sql.contains("LIMIT 50"));
     assert!(sql.contains("OFFSET 50"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -151,7 +151,7 @@ fn test_sql_with_limit_only() {
 
     assert!(sql.contains("LIMIT 100"));
     assert!(sql.contains("OFFSET 0"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -188,7 +188,7 @@ fn test_sql_with_dynamic_limit_offset() {
 
     assert!(sql.contains("LIMIT 10"));
     assert!(sql.contains("OFFSET 100"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -524,7 +524,7 @@ fn test_sql_count_star() {
     });
 
     assert_eq!(sql, "SELECT COUNT(*) AS count FROM users");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -546,7 +546,7 @@ fn test_sql_sum() {
     });
 
     assert_eq!(sql, "SELECT SUM(total) FROM orders");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -556,7 +556,7 @@ fn test_sql_avg() {
     });
 
     assert_eq!(sql, "SELECT AVG(price) FROM products");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -570,7 +570,7 @@ fn test_sql_min_max() {
 
     assert!(sql.contains("MIN(price)"));
     assert!(sql.contains("MAX(price)"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -580,7 +580,7 @@ fn test_sql_count_distinct() {
     });
 
     assert!(sql.contains("COUNT(DISTINCT customer_id)"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -593,7 +593,7 @@ fn test_sql_group_by_simple() {
 
     assert!(sql.contains("SELECT status, COUNT(*) AS count"));
     assert!(sql.contains("GROUP BY status"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -608,7 +608,7 @@ fn test_sql_group_by_multiple() {
     assert!(sql.contains("COUNT(*) AS count"));
     assert!(sql.contains("SUM(total)"));
     assert!(sql.contains("GROUP BY status, category"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -657,7 +657,7 @@ fn test_sql_agg_shorthand() {
     });
 
     assert_eq!(sql, "SELECT COUNT(*) AS count FROM users");
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -670,7 +670,7 @@ fn test_sql_group_by_camel_case() {
     });
 
     assert!(sql.contains("GROUP BY status"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -772,7 +772,7 @@ fn test_ids_empty_list() {
 
     let user_ids: Vec<i64> = ids!(users);
 
-    assert!(user_ids.is_empty());
+    assert_eq!(user_ids, [] as [i64; 0]);
 }
 
 #[test]
@@ -802,7 +802,7 @@ fn test_sql_compute_arithmetic() {
 
     assert!(sql.contains("id, quantity, price"));
     assert!(sql.contains("(quantity * price) AS line_total"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -815,7 +815,7 @@ fn test_sql_compute_addition() {
     });
 
     assert!(sql.contains("(credits - debits) AS balance"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -828,7 +828,7 @@ fn test_sql_compute_with_parentheses() {
     });
 
     assert!(sql.contains("((quantity * price) * (1 + tax_rate)) AS total_with_tax"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -841,7 +841,7 @@ fn test_sql_compute_concat() {
     });
 
     assert!(sql.contains("(first_name || ' ' || last_name) AS full_name"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -854,7 +854,7 @@ fn test_sql_compute_coalesce() {
     });
 
     assert!(sql.contains("(COALESCE(nickname, first_name)) AS display_name"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -869,7 +869,7 @@ fn test_sql_compute_upper_lower() {
 
     assert!(sql.contains("(UPPER(name)) AS upper_name"));
     assert!(sql.contains("(LOWER(email)) AS lower_email"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -884,7 +884,7 @@ fn test_sql_compute_round_abs() {
 
     assert!(sql.contains("(ROUND(price, 2)) AS rounded_price"));
     assert!(sql.contains("(ABS(discount)) AS abs_discount"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -897,7 +897,7 @@ fn test_sql_compute_length() {
     });
 
     assert!(sql.contains("(LENGTH(name)) AS name_length"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -911,7 +911,7 @@ fn test_sql_compute_display_name() {
     });
 
     assert!(sql.contains("(code || ' - ' || name) AS display_name"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -945,7 +945,7 @@ fn test_sql_compute_multiple_fields() {
     assert!(sql.contains("(quantity * unit_price) AS subtotal"));
     assert!(sql.contains("((quantity * unit_price) * tax_rate) AS tax_amount"));
     assert!(sql.contains("((quantity * unit_price) * (1 + tax_rate)) AS total"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -960,7 +960,7 @@ fn test_sql_compute_division() {
 
     assert!(sql.contains("(success_count / total_count) AS rate"));
     assert!(sql.contains("((success_count * 100) / total_count) AS percentage"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1593,7 +1593,7 @@ fn test_sql_read_cursor_none_ignored() {
     assert!(!sql.contains("id >"));
     assert!(!sql.contains("id <"));
     assert!(sql.contains("ORDER BY id ASC"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
@@ -1626,7 +1626,7 @@ fn test_sql_read_cursor_invalid_string_ignored() {
 
     // Invalid cursor should be silently ignored
     assert!(!sql.contains("id >"));
-    assert!(params.is_empty());
+    assert_eq!(params, [] as [mik_sql::Value; 0]);
 }
 
 #[test]
