@@ -5,7 +5,7 @@
 set -e
 
 VERSION="${1:-latest}"
-REPO="dufeutech/mik-sdk"
+REPO="dufeut/mik-sdk-core"
 
 echo "Fetching WIT deps from $REPO ($VERSION)..."
 
